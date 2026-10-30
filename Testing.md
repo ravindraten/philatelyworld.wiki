@@ -63,6 +63,12 @@ The driver comes from `webdriver-manager`, which downloads a matching ChromeDriv
 
 Because step 3 uses `|| true` and step 4 doesn't, a failing test fails the build even though the pretty report is always produced.
 
+## What the suite does not cover
+
+The **news desk** (`docs/philatelic-news.html`) is not exercised by Selenium. It renders from `docs/news.json` at runtime, so its content changes every few hours and would make assertions brittle. Test it by hand using the checklist in [[Philatelic-News]] — cards render, search narrows the list, the source filter matches the sidebar counts, **Load more** adds cards, refresh reloads the feed, and the 390px layout has no horizontal scroll.
+
+The album designer pages have smoke coverage, but the album download list itself is checked manually.
+
 ## Writing a test
 
 - Use the shared `driver` fixture; don't construct a driver in the test.

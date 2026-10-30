@@ -8,6 +8,7 @@
 **Maintenance**
 - [[Adding-Stamps]]
 - [[Adding-Blog-Posts]]
+- [[Philatelic-News]]
 - [[Album-Pages-and-Designer]]
 
 **Ship it**

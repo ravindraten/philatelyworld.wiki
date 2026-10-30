@@ -37,6 +37,7 @@ lsof -ti:5500 | xargs kill
 | `/docs/index.html?tab=blog` | opens straight to the blog tab |
 | `/docs/index.html?tab=sale` | sale-only view |
 | `/docs/index.html?item=RN4205` | deep link to one listing (RN code from its `desc`) |
+| `/docs/philatelic-news.html` | aggregated philatelic news desk |
 | `/docs/all_announcements.html` | announcement index |
 | `/docs/AlbumDesigner/albumeasy.html` | online album builder |
 | `/docs/blog/free-albumeasy-album-pages-by-country.html` | album download library |
@@ -70,6 +71,14 @@ node scripts/optimize_blog_images.js
 ```
 
 Both are idempotent — running them when nothing changed is a no-op. See [[Adding-Blog-Posts]].
+
+To refresh the news snapshot:
+
+```bash
+python3 scripts/fetch_philatelic_news.py
+```
+
+It needs no pip packages and prints one line per feed. The scheduled Action runs it every few hours in production, so you only need this locally when testing the news page. See [[Philatelic-News]].
 
 ## Common gotchas
 
