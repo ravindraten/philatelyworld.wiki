@@ -74,7 +74,7 @@ SOURCES = [
 ]
 ```
 
-Current active sources (12):
+Current active sources (16):
 
 | Source | Feed |
 |---|---|
@@ -90,12 +90,15 @@ Current active sources (12):
 | The Philatelist | `https://the-philatelist.com/feed/` |
 | Barbados Stamps | `https://www.barbadosstamps.co.uk/feed/` |
 | cddstamps on stamps | `http://cddstamps.blogspot.com/feeds/posts/default?alt=rss` |
+| **FEPA News** | `https://fepanews.com/feed/` |
+| **Linn's Stamp News** | JSON API: `https://www.linns.com/api/content/article/list` |
+| **Poczta Polska** | HTML scrape: `https://www.poczta-polska.pl/en/dla-ciebie/filatelistyka/nowosci/znaczki/` |
 
 `Stamp Digest` is also configured (`https://stampdigest.in/feed/`) but currently answers with a Cloudflare 403 challenge. It contributes 0 stories while that lasts; the page only shows sources that actually returned items.
 
 ### Add a source
 
-1. Add one dict to `SOURCES` with `name`, `home` and `url`.
+1. Add one dict to `SOURCES` with `name`, `home` and `url` (or `kind` for Linn's / Poczta).
 2. Run `python3 scripts/fetch_philatelic_news.py`.
 3. Check the output and the page.
 4. Commit the script and the regenerated `news.json`.
@@ -105,6 +108,12 @@ Keep `name` stable — it is the value stored on every item and used by the sour
 ### Remove a source
 
 Delete its entry from `SOURCES`, run the script, and commit both files. Existing items from that source disappear on the next successful run.
+
+### Source kinds
+
+- **`rss`** (default) — a standard RSS/Atom feed URL. The fetcher downloads and parses it as XML.
+- **`linns`** — Linn's has no RSS; the script sends a JSON POST to `https://www.linns.com/api/content/article/list`.
+- **`html`** — Poczta Polska has no feed; the script scrapes the new‑issues page for `<article class="card">` blocks.
 
 ## Automation
 
