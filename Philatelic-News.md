@@ -46,7 +46,7 @@ docs/news.js  ──►  docs/philatelic-news.html
 
 1. The fetcher downloads every configured feed in parallel.
 2. Each item is normalised to `title`, `url`, `description`, `image`, `source`, `source_url` and `published` (UTC ISO-8601).
-3. Images come from `media:thumbnail`, `media:content`, `enclosure` or the first `<img>` in the item body. Blogger thumbnails are upgraded to a usable width, and HTTP image URLs are upgraded to HTTPS.
+3. Images come from `media:thumbnail`, `media:content`, `enclosure` or the first `<img>` in the item body. HTTP image URLs are upgraded to HTTPS. Feeds often advertise tiny crops, so the fetcher asks for a larger variant: Blogger size segments become `w800`, Jetpack/Photon `resize=` widths become 768, and WordPress `-300x200` thumbnails are swapped for the site's 768px variant when it exists.
 4. Items are deduplicated by URL, capped at 12 per source and 120 overall, then sorted newest first.
 5. The page fetches the JSON at runtime with `cache: 'no-store'`; the refresh button adds a `?t=` timestamp.
 6. The GitHub Action commits `docs/news.json` only when the items or source list actually changed.
