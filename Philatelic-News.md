@@ -47,7 +47,7 @@ docs/news.js  ──►  docs/philatelic-news.html
 1. The fetcher downloads every configured feed in parallel.
 2. Each item is normalised to `title`, `url`, `description`, `image`, `source`, `source_url` and `published` (UTC ISO-8601).
 3. Images come from `media:thumbnail`, `media:content`, `enclosure` or the first `<img>` in the item body. HTTP image URLs are upgraded to HTTPS. Feeds often advertise tiny crops, so the fetcher asks for a larger variant: Blogger size segments become `w800`, Jetpack/Photon `resize=` widths become 768, and WordPress `-300x200` thumbnails are swapped for the site's 768px variant when it exists. Feeds with leading whitespace before the `<?xml` declaration are handled by stripping those characters before parsing.
-4. Items are deduplicated by URL, capped at 12 per source and 120 overall, then sorted newest first.
+4. Items are deduplicated by URL, capped at 12 per source and 204 overall, then sorted newest first.
 5. The page fetches the JSON at runtime with `cache: 'no-store'`; the refresh button adds a `?t=` timestamp.
 6. The GitHub Action commits `docs/news.json` only when the items or source list actually changed.
 
@@ -74,7 +74,7 @@ SOURCES = [
 ]
 ```
 
-Current active sources (16):
+Current active sources (17):
 
 | Source | Feed |
 |---|---|
@@ -94,6 +94,9 @@ Current active sources (16):
 | **Linn's Stamp News** | JSON API: `https://www.linns.com/api/content/article/list` |
 | **Poczta Polska** | HTML scrape: `https://www.poczta-polska.pl/en/dla-ciebie/filatelistyka/nowosci/znaczki/` |
 | **Philatelicly** | `https://www.philatelicly.com/feed/` |
+| **MaltaPost News** | HTML scrape + detail fetch: `https://www.maltapost.com/latest-news` |
+
+Current total: 17 sources, 120–200 items (up to 12 per source, capped at 204 overall).
 
 `Stamp Digest` is also configured (`https://stampdigest.in/feed/`) but currently answers with a Cloudflare 403 challenge. It contributes 0 stories while that lasts; the page only shows sources that actually returned items.
 
@@ -114,7 +117,10 @@ Delete its entry from `SOURCES`, run the script, and commit both files. Existing
 
 - **`rss`** (default) — a standard RSS/Atom feed URL. The fetcher downloads and parses it as XML.
 - **`linns`** — Linn's has no RSS; the script sends a JSON POST to `https://www.linns.com/api/content/article/list`.
-- **`html`** — Poczta Polska has no feed; the script scrapes the new‑issues page for `<article class="card">` blocks.
+- **`html`** — server-rendered article grids. Poczta Polska:
+  `<article class="card">` blocks on the new-issues page. MaltaPost:
+  `archive_*` table rows on `/latest-news` (parser: `maltapost`), whose
+  newest 12 detail pages are also fetched for a paragraph and an image.
 
 ## Automation
 
