@@ -41,6 +41,7 @@ Serve the **repository root**, not `docs/` — the test suite and the generated 
 - [[Adding-Stamps]] — add or edit a catalogue listing
 - [[Adding-Blog-Posts]] — publish a post and wire up its SEO
 - [[Philatelic-News]] — the aggregated news desk, its feeds and its scheduled refresh
+- [[Philatelic-Exhibitions]] — the upcoming-exhibitions calendar page
 - [[Album-Pages-and-Designer]] — the AlbumEasy library and the two designer pages
 - [[Testing]] — run the Selenium suite and understand the skips
 - [[Deployment]] — GitHub Pages, caching, sitemap and the release checklist

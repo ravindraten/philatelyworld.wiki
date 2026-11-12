@@ -9,6 +9,7 @@
 - [[Adding-Stamps]]
 - [[Adding-Blog-Posts]]
 - [[Philatelic-News]]
+- [[Philatelic-Exhibitions]]
 - [[Album-Pages-and-Designer]]
 
 **Ship it**

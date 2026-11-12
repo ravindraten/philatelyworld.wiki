@@ -74,7 +74,7 @@ SOURCES = [
 ]
 ```
 
-Current active sources (17):
+Current active sources (18):
 
 | Source | Feed |
 |---|---|
@@ -95,8 +95,9 @@ Current active sources (17):
 | **Poczta Polska** | HTML scrape: `https://www.poczta-polska.pl/en/dla-ciebie/filatelistyka/nowosci/znaczki/` |
 | **Philatelicly** | `https://www.philatelicly.com/feed/` |
 | **MaltaPost News** | HTML scrape + detail fetch: `https://www.maltapost.com/latest-news` |
+| **Press Information Bureau (India)** | Keyword-filtered scrape + detail fetch: `https://www.pib.gov.in/AllRelease.aspx?reg=48&lang=1` |
 
-Current total: 17 sources, 120–200 items (up to 12 per source, capped at 204 overall).
+Current total: 18 sources, 120–200 items (up to 12 per source, capped at 204 overall).
 
 `Stamp Digest` is also configured (`https://stampdigest.in/feed/`) but currently answers with a Cloudflare 403 challenge. It contributes 0 stories while that lasts; the page only shows sources that actually returned items.
 
@@ -121,6 +122,14 @@ Delete its entry from `SOURCES`, run the script, and commit both files. Existing
   `<article class="card">` blocks on the new-issues page. MaltaPost:
   `archive_*` table rows on `/latest-news` (parser: `maltapost`), whose
   newest 12 detail pages are also fetched for a paragraph and an image.
+  Press Information Bureau: session-cookie fetch of `AllRelease.aspx`
+  (reg=48, English) plus the Ministry of Communications listing
+  (`Minid=24`) for each regional PIB bureau, so India Post circle
+  stories appear too. English titles filtered by keyword
+  (`philat|stamp|postal|postage|postcard|post office|dak bhawan`),
+  broad postal words in postal-ministry sections, `adalat` titles
+  excluded, and detail pages for body text and `static.pib.gov.in`
+  images (parser: `pib`).
 
 ## Automation
 
